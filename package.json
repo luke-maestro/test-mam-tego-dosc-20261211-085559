@@ -1,0 +1,19 @@
+{
+  "name": "dziennik-biegow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dziennik biegów: jeden ekran do zapisywania biegów, z tempem na kilometr i sumą tygodnia.",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "start": "node scripts/uruchom.mjs",
+    "test": "playwright test",
+    "test:uslugi": "node scripts/test-uslugi.mjs",
+    "verify": "npm ci && npm test && gitleaks git --redact --no-banner ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0"
+  }
+}

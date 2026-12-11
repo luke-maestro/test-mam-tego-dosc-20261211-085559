@@ -67,6 +67,7 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: zakres · krok: infrastruktura · pytanie: gdzie ma działać aplikacja, skoro nie ma serwera ani bazy, a biegaczka otwiera ją na swoim telefonie? (widoczne) · rekomendacja: hosting statycznych plików Cloudflare Workers ze wdrożeniem z gałęzi głównej przez GitHub Actions, darmowy plan, bo ma darmowe pliki statyczne bez limitu, wersje zbudowane bez włączenia i cofnięcie jednym poleceniem; serwer Factory odpada, bo adres jest tylko w prywatnej sieci Tailscale · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: infrastruktura · pytanie: Cloudflare Workers Static Assets czy Cloudflare Pages (wpis w tech-stack.md)? (technika) · rekomendacja: Workers Static Assets, bo dokumentacja Pages odsyła nowe statyczne strony i wdrożenia z CLI do Workers, a Pages nie ma stopniowych wdrożeń · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: infrastruktura · pytanie: czy włączyć podglądy innych gałęzi i ochronę Access w pierwszej wersji? (technika) · rekomendacja: nie, bo wersja próbna Factory publikuje tylko workflow z gałęzi głównej, aplikacja nie ma danych na serwerze, a ochrona wymaga Zero Trust, którego wymogu karty nie potwierdziłem; gałąź sprawdza się lokalnie · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: szkielet · pytanie: czy szkielet ma serwer strony i otwierać ją na porcie, skoro aplikacja według tech-stack.md nie słucha na porcie? (technika) · rekomendacja: nie; polecenie `npm start` otwiera `public/index.html` w przeglądarce, a testy otwierają ją z dysku (`file://`), bo szkielet nie dodaje niczego, co słucha na porcie; serwer na porcie 4173 z opisu testów dodałby dopiero kawałek, który go potrzebuje · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -110,5 +111,6 @@ Pytania podważające i odpowiedzi człowieka:
 | prd | 597e32e7-8b00-4702-b617-7c4be874e782 | 2026-12-11T08:58:54+00:00 | 62 | claude-sonnet-5-5 | 11 | 8979 | 242489 | 51953 | 60169 | 0.3219 | 61 | 0 | 0 | 0 | 0 | 29295 | 13 | 0 | high |
 | technologia | 772b29b3-069d-4799-941d-6a98d20eb917 | 2026-12-11T09:00:06+00:00 | 95 | claude-sonnet-5-5 | 20 | 12336 | 762277 | 81282 | 91356 | 0.5248 | 92 | 3 | 0 | 0 | 0 | 37581 | 22 | 0 | high |
 | infrastruktura | 8a3fc3c6-abf6-4942-9cd3-accf3c4ba8c6 | 2026-12-11T09:01:50+00:00 | 180 | claude-sonnet-5-5 | 42647 | 46547 | 574431 | 248004 | 83035 | 0.5549 | 243 | 26 | 0 | 0 | 0 | 30337 | 21 | 2 | high |
+| szkielet | 8e5b7bb2-7214-4b49-adad-0d3686237b28 | 2026-12-11T09:04:57+00:00 | 128 | claude-sonnet-5-5 | 29 | 15597 | 927684 | 68360 | 78434 | 0.5222 | 115 | 14 | 6 | 4 | 9 | 32145 | 17 | 0 | high |
 
 ## Pierwszy kawałek
