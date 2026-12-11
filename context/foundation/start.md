@@ -104,7 +104,7 @@ Pytania podważające i odpowiedzi człowieka:
 
 ## Zatrzymania autopilota
 
-- czas: 2026-12-11 09:07 · krok: roadmapa · powód: linia '- brak' sekcji ## Usługi testów w CLAUDE.md nie ma postaci - <nazwa>: `<obraz z tagiem>`; <ZMIENNA>=<wartość> … · zrobiono: — · skutek: —
+- czas: 2026-12-11 09:07 · krok: roadmapa · powód: linia '- brak' sekcji ## Usługi testów w CLAUDE.md nie ma postaci - <nazwa>: `<obraz z tagiem>`; <ZMIENNA>=<wartość> … · zrobiono: samonaprawa: poprawiłam sekcję Usługi testów w CLAUDE.md na zwykłe zdanie „brak”, bo program czyta każdą linię z myślnikiem jako usługę · skutek: krok idzie od nowa
 
 ## Koszty kroków
 
