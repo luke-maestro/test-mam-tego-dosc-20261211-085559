@@ -19,7 +19,7 @@ Uruchamia testy wymagające usług lokalnych z folderu `tests-uslugi/`; na razie
 
 ## Usługi testów
 
-- brak
+brak (aplikacja nie używa usług lokalnych w testach)
 
 ## Verify
 
