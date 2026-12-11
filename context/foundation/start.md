@@ -153,3 +153,9 @@ Pytania podważające i odpowiedzi człowieka:
 - klucz dla Maestro do panelu Cloudflare, żeby Maestro mógł zrobić w panelu to, co trzeba przy pierwszym wdrożeniu
 
 Gotowa wiadomość po posiedzeniu dostępów: `zrób S-01`
+
+## Pytania do właściciela
+
+- zbędne pytania: 0
+- niepełne pytania: 2
+- decyzje z upoważnienia: 0
