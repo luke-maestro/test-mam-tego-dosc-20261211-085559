@@ -121,6 +121,7 @@ Pytania podważające i odpowiedzi człowieka:
 ## Zatrzymania autopilota
 
 - czas: 2026-12-11 09:07 · krok: roadmapa · powód: linia '- brak' sekcji ## Usługi testów w CLAUDE.md nie ma postaci - <nazwa>: `<obraz z tagiem>`; <ZMIENNA>=<wartość> … · zrobiono: samonaprawa: poprawiłam sekcję Usługi testów w CLAUDE.md na zwykłe zdanie „brak”, bo program czyta każdą linię z myślnikiem jako usługę · skutek: krok idzie od nowa
+- czas: 2026-12-11 09:11 · krok: lista · powód: lista końcowa czeka na sesję: zacommitowany context/foundation/start.md nie ma sekcji ## Lista końcowa. Pokaż człowiekowi listę końcową według sekcji „Lista końcowa” w /tmp/przebieg-rozmowy-82t7t2u6/grupa-1/kopia/docs/start-projektu.md, zapisz ją w nowej sekcji ## Lista końcowa na końcu context/fou… · zrobiono: — · skutek: —
 
 ## Koszty kroków
 
