@@ -69,6 +69,9 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: zakres · krok: infrastruktura · pytanie: czy włączyć podglądy innych gałęzi i ochronę Access w pierwszej wersji? (technika) · rekomendacja: nie, bo wersja próbna Factory publikuje tylko workflow z gałęzi głównej, aplikacja nie ma danych na serwerze, a ochrona wymaga Zero Trust, którego wymogu karty nie potwierdziłem; gałąź sprawdza się lokalnie · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: szkielet · pytanie: czy szkielet ma serwer strony i otwierać ją na porcie, skoro aplikacja według tech-stack.md nie słucha na porcie? (technika) · rekomendacja: nie; polecenie `npm start` otwiera `public/index.html` w przeglądarce, a testy otwierają ją z dysku (`file://`), bo szkielet nie dodaje niczego, co słucha na porcie; serwer na porcie 4173 z opisu testów dodałby dopiero kawałek, który go potrzebuje · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: roadmapa · pytanie: ile pozycji ma roadmapa i czy wdrożenie jest pozycją, skoro opis nie ma części „Pierwsza wersja i następne kawałki”? (widoczne) · rekomendacja: jedna pozycja, pierwsza wersja z opisu (S-01 `pierwsza-wersja-dziennika`, oba kroki scenariusza), bez fundamentów i bez pozycji wdrożenia, bo szkielet jest gotowy, a hosting wybiera i wdrożenie robi pierwsze „Wdrażamy”; konto hostingu zostaje w sprawach odłożonych `infrastructure.md` · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: plan-testow · pytanie: jaki zakres skanu gorących katalogów w planie testów, skoro to nowa aplikacja z jednym plikiem strony i jednym plikiem testów? (technika) · rekomendacja: bez skanu gorących katalogów; źródłami są PRD, roadmapa, opis „Co zbuduję”, prototyp, tech-stack.md, konfiguracja i test Playwright, bo kod aplikacji jest jeszcze szkieletem z prototypu i nie ma historii zmian do analizy · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: plan-testow · pytanie: które ryzyka i na jakich warstwach, bez wywiadu z człowiekiem? (technika) · rekomendacja: sześć ryzyk z PRD i roadmapy (suma tygodnia, tempo, odczyt i walidacja wpisu, zapis w przeglądarce i pusta lista na starcie, układ na telefonie i komputerze, wpis jako tekst i brak ruchu w sieci); obliczenia sprawdzane najtańszą warstwą na liczbach z PRD, przeglądarka w 1280×800 i 390×844 dla dwóch kroków scenariusza, układu, komunikatów i zapisu po ponownym otwarciu · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: plan-testow · pytanie: czy przyjąć szkic planu testów i zapisać go bez przeglądu człowieka? (technika) · rekomendacja: tak; plan niczego nie dodaje ponad opis „Co zbuduję” i PRD, nie zawiera kodu testów ani CI, a testy powstają w kawałku S-01 · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -83,6 +86,18 @@ Pytania podważające i odpowiedzi człowieka:
 - port 4173 na statyczny serwer strony na czas testów · sprawdzone: odczyt `/proc/net/tcp` i `/proc/net/tcp6` (żaden port nie nasłuchuje) · wynik: spełnione
 - pamięć, ok. 1 GB na Chromium z testami · sprawdzone: `free -m` (7935 MB razem, 5526 MB dostępne) · wynik: spełnione
 - dysk, ok. 500 MB na `node_modules` i wyniki testów · sprawdzone: `df -h .` (2,9 GB wolne) · wynik: spełnione
+
+## Programy kroków
+
+- git, `git --version`, działa (2.43.0)
+- python3, `python3 --version`, działa (3.12.3)
+- gitleaks, `gitleaks version`, działa (8.30.1)
+- npm, `npm --version`, działa (11.21.3)
+- node, `node --version`, działa (v26.15.0)
+- npm ci (część polecenia sprawdzającego), `npm run verify`, działa (zainstalowano 3 pakiety, 0 luk)
+- playwright (program testów), `npx --no-install playwright --version`, działa (1.65.0)
+- playwright test (część polecenia sprawdzającego), `npm test`, działa (4 testy przeszły)
+- gitleaks git (część polecenia sprawdzającego), `gitleaks git --redact --no-banner .`, działa (14 commitów, brak wycieków)
 
 ## Ścieżki na żywo
 
@@ -116,6 +131,7 @@ Pytania podważające i odpowiedzi człowieka:
 | infrastruktura | 8a3fc3c6-abf6-4942-9cd3-accf3c4ba8c6 | 2026-12-11T09:01:50+00:00 | 180 | claude-sonnet-5-5 | 42647 | 46547 | 574431 | 248004 | 83035 | 0.5549 | 243 | 26 | 0 | 0 | 0 | 30337 | 21 | 2 | high |
 | szkielet | 8e5b7bb2-7214-4b49-adad-0d3686237b28 | 2026-12-11T09:04:57+00:00 | 128 | claude-sonnet-5-5 | 29 | 15597 | 927684 | 68360 | 78434 | 0.5222 | 115 | 14 | 6 | 4 | 9 | 32145 | 17 | 0 | high |
 | roadmapa | 64383f55-8d39-4f1d-a71b-228b373d8542 | 2026-12-11T09:08:29+00:00 | 43 | claude-sonnet-5-5 | 15 | 5926 | 387119 | 51277 | 61351 | 0.3031 | 42 | 1 | 0 | 0 | 0 | 33615 | 15 | 0 | high |
+| plan-testow | e88e417f-e848-4e90-82c0-482cd81fca10 | 2026-12-11T09:09:19+00:00 | 109 | claude-sonnet-5-5 | 19 | 13482 | 533781 | 58763 | 68836 | 0.4233 | 101 | 12 | 2 | 2 | 6 | 29051 | 29 | 0 | high |
 
 ## Pierwszy kawałek
 
