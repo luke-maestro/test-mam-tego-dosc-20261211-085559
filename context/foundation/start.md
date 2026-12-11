@@ -137,3 +137,19 @@ Pytania podważające i odpowiedzi człowieka:
 ## Pierwszy kawałek
 
 - pierwsza-wersja-dziennika
+
+## Lista końcowa
+
+1. Technologia: zwykła strona (HTML, CSS i JavaScript, bez biblioteki wyglądu) z zapisem biegów w przeglądarce telefonu; testy w przeglądarce Chromium w dwóch rozdzielczościach (Playwright).
+2. Uruchomienie lokalne: `npm start`. Polecenie sprawdzające (`npm run verify`) w kontenerze projektu: kod 0, 4 testy przeszły (dwa kroki scenariusza w obu rozdzielczościach), skan sekretów czysty.
+3. Roadmapa: jedna pozycja, S-01 `pierwsza-wersja-dziennika` (wpis biegu, tempo na kilometr, suma tygodnia, ciemny ekran z dużymi liczbami, biegi zapisane w telefonie). Polecany pierwszy kawałek: S-01. Wdrożenie nie jest osobną pozycją: hosting wybrany, a wdrożenie robi pierwsze „Wdrażamy”.
+4. Scenariusz pierwszej wersji: (1) biegaczka wpisuje datę, dystans 5,2 km i czas 28:36 i widzi bieg na liście z tempem 5:30 min/km, na ciemnym tle; (2) wpisuje trzy biegi z jednego tygodnia (5,2 km, 8 km i 10,3 km) i widzi sumę tygodnia 23,5 km.
+5. Rozstrzygnięte przez agenta: 15 pytań technicznych i zakresowych, m.in. to, że to nowa aplikacja, technologia bez serwera i bazy, Playwright do testów, Node.js 26, hosting Cloudflare Workers (darmowy plan), jedna pozycja roadmapy bez osobnego wdrożenia.
+6. Czas i koszt kroków startu: około 10 minut, około 2,65 USD (prd, technologia, infrastruktura, szkielet, roadmapa, plan-testow).
+7. Repo na GitHubie: https://github.com/luke-maestro/test-mam-tego-dosc-20261211-085559 (publiczne).
+
+Żeby cała roadmapa poszła bez ciebie, przygotuj:
+- konto Cloudflare (darmowy plan) i klucz API Cloudflare do wdrożeń (S-01 nie czeka na nie; potrzebne przy pierwszym „Wdrażamy”)
+- klucz dla Maestro do panelu Cloudflare, żeby Maestro mógł zrobić w panelu to, co trzeba przy pierwszym wdrożeniu
+
+Gotowa wiadomość po posiedzeniu dostępów: `zrób S-01`
