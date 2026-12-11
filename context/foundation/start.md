@@ -60,16 +60,35 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: zakres · krok: prototyp · pytanie: akceptacja prototypu context/foundation/prototyp: Prototyp Dziennika biegów: ciemna strona z dużymi liczbami, wpis daty, dystansu i czasu, tempo na liście i suma tygodnia. Czym prototyp różni się od gotowej aplikacji: dane są zmyślone i znikają po odświeżeniu; nie zapisuje w przeglądarce telefonu; nie ma jeszcze testów. Rekomendacja: opublikuj (zgoda na instalację narzędzi technologii). Pytanie: czy prototyp jest taki, jak chcesz? Gotowe odpowiedzi: „opublikuj”, „popraw”, „zostaw”. Link: https://claude.ai/artifact/7d2c4e91-3b6a-4f08-9c1e-5a8b2f6d0e47 (odpowiedź człowieka: „opublikuj”) · rekomendacja: opublikuj · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 20 pytaj mnie (jak wiersz 3)
 - rodzaj: zakres · krok: prd · pytanie: czy to nowa aplikacja (PRD od zera), czy przejęty projekt? (widoczne) · rekomendacja: nowa aplikacja, bo opis mówi, że to nowa aplikacja, a historia gita ma tylko commity startu · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: kryterium · krok: prd · pytanie: które kryterium sukcesu jest podstawowe, a które dodatkowe? (widoczne) · rekomendacja: podstawowe to tempo i suma tygodnia bez liczenia ręcznego i bez pomyłki w sumie (część „Po co w strategii”), dodatkowe to wygląd jak Strava, a ograniczenia to brak kont, biegi tylko na telefonie i zero kosztów (części „Czego nie zbuduję” i „Granice”) · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: technologia · pytanie: w czym zbudować aplikację, skoro nie słucha na porcie, nie ma bazy ani kont, a prototyp to zwykła strona? (technika) · rekomendacja: zostać przy technologii zaakceptowanego prototypu (zwykła strona HTML, CSS i JavaScript, bez budowania, bez biblioteki wyglądu), bo jeden ekran z zapisem w przeglądarce nie potrzebuje serwera ani frameworka, a wygląd prototypu da się zapisać zwykłym CSS · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: technologia · pytanie: jakie narzędzie testów przeglądarkowych i w jakim języku? (technika) · rekomendacja: Playwright 1.65.0 z klientem w JavaScripcie (język projektu), Chromium w rozdzielczościach 1280×800 i 390×844, oba kroki scenariusza w obu rozdzielczościach · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: technologia · pytanie: która wersja Node.js do mise.toml? (technika) · rekomendacja: 26.15.0, bo to bieżąca wersja LTS według `mise latest node@lts`, mise ma ją już zainstalowaną i pasuje do Node.js z obrazu kontenera projektu · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
 ## Wymagania komputera
+
+- git (zabezpieczenia projektu) · sprawdzone: `git --version` · wynik: spełnione (2.43.0)
+- python3 (zabezpieczenia projektu i statyczny serwer strony na czas testów) · sprawdzone: `python3 --version` · wynik: spełnione (3.12.3)
+- gitleaks (zabezpieczenia projektu) · sprawdzone: `gitleaks version` · wynik: spełnione (8.30.1)
+- Node.js 26.15.0 LTS z npm 11 (program języka projektu; `node = "26.15.0"` w `mise.toml`, bez root) · sprawdzone: `mise registry node` (wbudowane core:node), `mise latest node@lts` (26.15.0), `mise ls --installed node` · wynik: spełnione (mise ma już node 26.15.0)
+- Playwright 1.65.0 z Chromium (przeglądarka z obrazu kontenera projektu, bez root) · sprawdzone: `ls $PLAYWRIGHT_BROWSERS_PATH` (/ms-playwright ma chromium-1254, headless shell i ffmpeg), `npm view @playwright/test@1.65.0 version` (1.65.0 jest w rejestrze npm); pakiet do repo dokłada krok szkielet przez npm, bez globalnej instalacji · wynik: spełnione
+- usługi, które muszą działać: żadne (bez bazy i bez serwera aplikacji; strona jest statyczna) · sprawdzone: opis `co-zbuduje.md` i PRD · wynik: spełnione
+- port 4173 na statyczny serwer strony na czas testów · sprawdzone: odczyt `/proc/net/tcp` i `/proc/net/tcp6` (żaden port nie nasłuchuje) · wynik: spełnione
+- pamięć, ok. 1 GB na Chromium z testami · sprawdzone: `free -m` (7935 MB razem, 5526 MB dostępne) · wynik: spełnione
+- dysk, ok. 500 MB na `node_modules` i wyniki testów · sprawdzone: `df -h .` (2,9 GB wolne) · wynik: spełnione
+
+## Ścieżki na żywo
+
+- brak
 
 ## Sprawdzalność scenariusza
 
 ## Sprawdzenia przed posiedzeniem
 
 ## Do decyzji na posiedzeniu
+
+- brak
 
 ## Akceptacja
 
@@ -82,5 +101,6 @@ Pytania podważające i odpowiedzi człowieka:
 | Krok | Sesja | Początek | Czas (s) | Model | Wejście | Wyjście | Odczyt cache | Zapis cache | Największy kontekst | Koszt USD | Czas modelu (s) | Czas narzędzi (s) | Testy | Pełne testy | Czas testów (s) | Pierwszy kontekst | Obroty | Pomocnicy | Poziom |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | prd | 597e32e7-8b00-4702-b617-7c4be874e782 | 2026-12-11T08:58:54+00:00 | 62 | claude-sonnet-5-5 | 11 | 8979 | 242489 | 51953 | 60169 | 0.3219 | 61 | 0 | 0 | 0 | 0 | 29295 | 13 | 0 | high |
+| technologia | 772b29b3-069d-4799-941d-6a98d20eb917 | 2026-12-11T09:00:06+00:00 | 95 | claude-sonnet-5-5 | 20 | 12336 | 762277 | 81282 | 91356 | 0.5248 | 92 | 3 | 0 | 0 | 0 | 37581 | 22 | 0 | high |
 
 ## Pierwszy kawałek
