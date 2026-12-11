@@ -104,6 +104,8 @@ Pytania podważające i odpowiedzi człowieka:
 
 ## Zatrzymania autopilota
 
+- czas: 2026-12-11 09:07 · krok: roadmapa · powód: linia '- brak' sekcji ## Usługi testów w CLAUDE.md nie ma postaci - <nazwa>: `<obraz z tagiem>`; <ZMIENNA>=<wartość> … · zrobiono: — · skutek: —
+
 ## Koszty kroków
 
 | Krok | Sesja | Początek | Czas (s) | Model | Wejście | Wyjście | Odczyt cache | Zapis cache | Największy kontekst | Koszt USD | Czas modelu (s) | Czas narzędzi (s) | Testy | Pełne testy | Czas testów (s) | Pierwszy kontekst | Obroty | Pomocnicy | Poziom |
