@@ -64,6 +64,10 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: zakres · krok: technologia · pytanie: jakie narzędzie testów przeglądarkowych i w jakim języku? (technika) · rekomendacja: Playwright 1.65.0 z klientem w JavaScripcie (język projektu), Chromium w rozdzielczościach 1280×800 i 390×844, oba kroki scenariusza w obu rozdzielczościach · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: technologia · pytanie: która wersja Node.js do mise.toml? (technika) · rekomendacja: 26.15.0, bo to bieżąca wersja LTS według `mise latest node@lts`, mise ma ją już zainstalowaną i pasuje do Node.js z obrazu kontenera projektu · wybór: rekomendacja · rozstrzygnął: agent
 
+- rodzaj: zakres · krok: infrastruktura · pytanie: gdzie ma działać aplikacja, skoro nie ma serwera ani bazy, a biegaczka otwiera ją na swoim telefonie? (widoczne) · rekomendacja: hosting statycznych plików Cloudflare Workers ze wdrożeniem z gałęzi głównej przez GitHub Actions, darmowy plan, bo ma darmowe pliki statyczne bez limitu, wersje zbudowane bez włączenia i cofnięcie jednym poleceniem; serwer Factory odpada, bo adres jest tylko w prywatnej sieci Tailscale · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: infrastruktura · pytanie: Cloudflare Workers Static Assets czy Cloudflare Pages (wpis w tech-stack.md)? (technika) · rekomendacja: Workers Static Assets, bo dokumentacja Pages odsyła nowe statyczne strony i wdrożenia z CLI do Workers, a Pages nie ma stopniowych wdrożeń · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: infrastruktura · pytanie: czy włączyć podglądy innych gałęzi i ochronę Access w pierwszej wersji? (technika) · rekomendacja: nie, bo wersja próbna Factory publikuje tylko workflow z gałęzi głównej, aplikacja nie ma danych na serwerze, a ochrona wymaga Zero Trust, którego wymogu karty nie potwierdziłem; gałąź sprawdza się lokalnie · wybór: rekomendacja · rozstrzygnął: agent
+
 ## Decyzje bez podstawy
 
 ## Wymagania komputera
@@ -88,7 +92,10 @@ Pytania podważające i odpowiedzi człowieka:
 
 ## Do decyzji na posiedzeniu
 
-- brak
+- Informacja na listę końcową: konto w usłudze, która pokaże aplikację w internecie, jest potrzebne dopiero przy pierwszym „Wdrażamy”
+  - Opis: Dziennik biegów zbuduje się i przejdzie testy na komputerze Factory bez żadnych kont. Żeby biegaczka otwierała go na swoim telefonie pod stałym adresem, ktoś musi założyć darmowe konto w usłudze hostingu (Cloudflare) i wkleić do repozytorium jeden klucz do wdrożeń; Factory niczego nie zakłada ani nie kupuje. Nie sprawdziłem w dokumentacji, czy darmowe konto prosi o kartę płatniczą; gdyby prosiło, zapytam Cię o to osobno, jak o płatną usługę.
+  - Rekomendacja: założyć darmowe konto przy pierwszym „Wdrażamy”, nie wcześniej.
+  - Pytanie: czy zakładasz darmowe konto przy pierwszym „Wdrażamy”? Gotowa odpowiedź: „Tak, założę darmowe konto, gdy napiszecie Wdrażamy.”
 
 ## Akceptacja
 
@@ -102,5 +109,6 @@ Pytania podważające i odpowiedzi człowieka:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | prd | 597e32e7-8b00-4702-b617-7c4be874e782 | 2026-12-11T08:58:54+00:00 | 62 | claude-sonnet-5-5 | 11 | 8979 | 242489 | 51953 | 60169 | 0.3219 | 61 | 0 | 0 | 0 | 0 | 29295 | 13 | 0 | high |
 | technologia | 772b29b3-069d-4799-941d-6a98d20eb917 | 2026-12-11T09:00:06+00:00 | 95 | claude-sonnet-5-5 | 20 | 12336 | 762277 | 81282 | 91356 | 0.5248 | 92 | 3 | 0 | 0 | 0 | 37581 | 22 | 0 | high |
+| infrastruktura | 8a3fc3c6-abf6-4942-9cd3-accf3c4ba8c6 | 2026-12-11T09:01:50+00:00 | 180 | claude-sonnet-5-5 | 42647 | 46547 | 574431 | 248004 | 83035 | 0.5549 | 243 | 26 | 0 | 0 | 0 | 30337 | 21 | 2 | high |
 
 ## Pierwszy kawałek
